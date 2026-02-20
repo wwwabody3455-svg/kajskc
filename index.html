@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أعمدة البيت – Home Pillars</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ===== LOADING OVERLAY ===== -->
+  <div class="loading-overlay" id="loading">
+    <div class="spinner"></div>
+    <p>جاري التحميل...</p>
+  </div>
+
+  <!-- ===== TOAST CONTAINER ===== -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- ===== AUTH PAGE ===== -->
+  <div id="auth-page">
+    <div class="auth-wood-pattern"></div>
+    <div class="auth-container">
+      <div class="auth-logo">
+        <div class="logo-icon">HP</div>
+        <h1>أعمدة البيت</h1>
+        <p>جميع أخشابك تحت سقف واحد</p>
+      </div>
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+          <button class="auth-tab" onclick="switchAuthTab('register')">حساب جديد</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login-form">
+          <div class="alert alert-error" id="login-error"></div>
+          <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" class="form-control" id="login-email" placeholder="example@email.com" dir="ltr">
+          </div>
+          <div class="form-group">
+            <label>كلمة المرور</label>
+            <input type="password" class="form-control" id="login-password" placeholder="••••••••" dir="ltr">
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="remember-me">
+            <label for="remember-me">تذكرني</label>
+          </div>
+          <button class="btn btn-primary" onclick="handleLogin()">
+            <span id="login-text">دخول</span>
+            <div class="spinner spinner-sm" id="login-spinner" style="display:none"></div>
+          </button>
+        </div>
+
+        <!-- Register Form -->
+        <div id="register-form" style="display:none">
+          <div class="alert alert-error" id="register-error"></div>
+          <div class="form-group">
+            <label>الاسم الكامل</label>
+            <input type="text" class="form-control" id="reg-name" placeholder="محمد أحمد">
+          </div>
+          <div class="form-group">
+            <label>البريد الإلكتروني</label>
+            <input type="email" class="form-control" id="reg-email" placeholder="example@email.com" dir="ltr">
+          </div>
+          <div class="form-group">
+            <label>كلمة المرور</label>
+            <input type="password" class="form-control" id="reg-password" placeholder="٨ أحرف على الأقل" dir="ltr">
+          </div>
+          <button class="btn btn-primary" onclick="handleRegister()">
+            <span id="reg-text">إنشاء حساب</span>
+            <div class="spinner spinner-sm" id="reg-spinner" style="display:none"></div>
+          </button>
+          <p class="register-note">سيتم مراجعة حسابك من قبل المشرف قبل التفعيل</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MAIN APP ===== -->
+  <div id="app">
+
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-mark">HP</div>
+        <div class="logo-text">
+          <h2>أعمدة البيت</h2>
+          <p>Home Pillars</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">الرئيسية</div>
+        <div class="nav-item active" onclick="navigate('dashboard')">
+          <span class="nav-icon">🏠</span> لوحة التحكم
+        </div>
+        <div class="nav-item" onclick="navigate('customers')">
+          <span class="nav-icon">👥</span> الزبائن
+          <span class="nav-badge" id="customers-count">0</span>
+        </div>
+        <div class="nav-item" onclick="navigate('map')">
+          <span class="nav-icon">🗺️</span> الخريطة
+        </div>
+
+        <div class="nav-section-title" id="admin-section" style="display:none">الإدارة</div>
+        <div class="nav-item" id="nav-admin" style="display:none" onclick="navigate('admin')">
+          <span class="nav-icon">⚙️</span> لوحة المشرف
+          <span class="nav-badge" id="pending-nav-badge" style="background:var(--warning);display:none"></span>
+        </div>
+        <div class="nav-item" id="nav-approvals" style="display:none" onclick="navigate('approvals')">
+          <span class="nav-icon">✅</span> الموافقات
+          <span class="nav-badge" id="approvals-count" style="background:var(--warning)">0</span>
+        </div>
+
+        <div class="nav-section-title">الحساب</div>
+        <div class="nav-item" onclick="navigate('profile')">
+          <span class="nav-icon">👤</span> ملفي الشخصي
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-card">
+          <div class="user-avatar" id="sidebar-avatar"></div>
+          <div class="user-info">
+            <h4 id="sidebar-name">المستخدم</h4>
+            <span class="role-badge" id="sidebar-role"></span>
+          </div>
+        </div>
+        <div class="footer-btns">
+          <button class="btn btn-outline btn-sm" onclick="toggleTheme()">🌙 الوضع</button>
+          <button class="btn btn-outline btn-sm" onclick="handleLogout()">خروج ↩</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <div class="main-content">
+
+      <!-- Topbar -->
+      <div class="topbar">
+        <div class="topbar-title" id="page-title">لوحة التحكم</div>
+        <div class="topbar-actions">
+          <div class="icon-btn" onclick="toggleTheme()" title="تغيير الوضع">🌙</div>
+          <div class="icon-btn" onclick="navigate('profile')">
+            <div class="topbar-avatar" id="topbar-avatar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pages -->
+      <div class="page-content">
+
+        <!-- DASHBOARD -->
+        <div class="page active" id="page-dashboard">
+          <div class="stats-grid" id="stats-grid">
+            <div class="stat-card" style="animation-delay:0s">
+              <div class="stat-icon gold">👥</div>
+              <div class="stat-info"><h3 id="stat-total">0</h3><p>إجمالي الزبائن</p></div>
+            </div>
+            <div class="stat-card" style="animation-delay:0.1s">
+              <div class="stat-icon green">✅</div>
+              <div class="stat-info"><h3 id="stat-approved">0</h3><p>زبائن مفعلون</p></div>
+            </div>
+            <div class="stat-card" style="animation-delay:0.2s">
+              <div class="stat-icon orange">⏳</div>
+              <div class="stat-info"><h3 id="stat-pending">0</h3><p>بانتظار الموافقة</p></div>
+            </div>
+            <div class="stat-card" style="animation-delay:0.3s">
+              <div class="stat-icon blue">📁</div>
+              <div class="stat-info"><h3 id="stat-archived">0</h3><p>مؤرشف</p></div>
+            </div>
+          </div>
+          <div class="table-card">
+            <div class="table-header"><h3>🕐 آخر الزبائن المضافين</h3></div>
+            <div id="recent-customers-table">
+              <div class="empty-state">
+                <div class="empty-icon">🌲</div>
+                <h3>لا يوجد زبائن بعد</h3>
+                <p>أضف أول زبون للبدء</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CUSTOMERS -->
+        <div class="page" id="page-customers">
+          <div class="section-header">
+            <h2>إدارة الزبائن</h2>
+            <button class="btn btn-primary" onclick="openAddCustomer()" id="add-customer-btn">＋ إضافة زبون</button>
+          </div>
+          <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="بحث بالاسم، الهاتف، الكلمات المفتاحية..." id="search-input" oninput="filterCustomers()">
+          </div>
+          <div class="filter-row">
+            <button class="filter-pill active" onclick="setFilter('all', this)">الكل</button>
+            <button class="filter-pill" onclick="setFilter('approved', this)">✅ مفعل</button>
+            <button class="filter-pill" onclick="setFilter('pending', this)">⏳ انتظار</button>
+            <button class="filter-pill" onclick="setFilter('archived', this)">📁 مؤرشف</button>
+          </div>
+          <div class="table-card">
+            <div id="customers-table-body">
+              <div class="empty-state"><div class="empty-icon">🌲</div><h3>لا توجد نتائج</h3></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MAP -->
+        <div class="page" id="page-map">
+          <div class="section-header"><h2>خريطة الزبائن</h2></div>
+          <div id="map-container">
+            <div class="map-placeholder">
+              <div class="map-icon">🗺️</div>
+              <h3>خريطة تفاعلية</h3>
+              <p>اضغط على الزبون لفتح موقعه في خرائط جوجل</p>
+              <div id="map-customer-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- APPROVALS -->
+        <div class="page" id="page-approvals">
+          <div class="section-header"><h2>طلبات الموافقة</h2></div>
+          <div id="approvals-list">
+            <div class="empty-state"><div class="empty-icon">✅</div><h3>لا توجد طلبات معلقة</h3></div>
+          </div>
+        </div>
+
+        <!-- ADMIN -->
+        <div class="page" id="page-admin">
+          <div class="section-header"><h2>⚙️ لوحة المشرف</h2></div>
+          <div class="admin-grid">
+            <div class="admin-card">
+              <h3>👥 إدارة المستخدمين</h3>
+              <div id="users-admin-list"><p class="loading-text">جاري التحميل...</p></div>
+            </div>
+            <div class="admin-card">
+              <h3>🎨 تخصيص التصميم</h3>
+              <p class="label-sm">اللون الرئيسي:</p>
+              <div class="color-swatches">
+                <div class="color-swatch" style="background:#8B6914" onclick="changeThemeColor('#8B6914','#5C4409','#D4A843')"></div>
+                <div class="color-swatch" style="background:#1a6b4a" onclick="changeThemeColor('#1a6b4a','#0d4030','#2ea87a')"></div>
+                <div class="color-swatch" style="background:#4A3FA0" onclick="changeThemeColor('#4A3FA0','#2d2570','#7B73E8')"></div>
+                <div class="color-swatch" style="background:#A03F3F" onclick="changeThemeColor('#A03F3F','#702020','#E87373')"></div>
+                <div class="color-swatch" style="background:#2C5F8A" onclick="changeThemeColor('#2C5F8A','#1a3d5c','#4A90D9')"></div>
+              </div>
+              <p class="label-sm" style="margin-top:16px">الوضع:</p>
+              <button class="btn btn-outline btn-sm" onclick="toggleTheme()">تبديل الوضع الليلي / النهاري</button>
+            </div>
+            <div class="admin-card">
+              <h3>📊 إحصائيات النظام</h3>
+              <div id="admin-stats"></div>
+            </div>
+            <div class="admin-card">
+              <h3>🔥 Firebase Config</h3>
+              <p class="label-sm" style="margin-bottom:12px">بيانات التهيئة الحالية</p>
+              <div class="firebase-config-box">
+                <b>projectId:</b> home-pillars-x<br>
+                <b>authDomain:</b> home-pillars-x.firebaseapp.com<br>
+                <b>storageBucket:</b> home-pillars-x.firebasestorage.app<br>
+                <b>measurementId:</b> G-DGKJHVVFED
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="page" id="page-profile">
+          <div class="profile-header">
+            <div class="profile-avatar-large" id="profile-avatar" onclick="document.getElementById('avatar-upload').click()"></div>
+            <input type="file" id="avatar-upload" accept="image/*" style="display:none" onchange="uploadAvatar(this)">
+            <div class="profile-info">
+              <h2 id="profile-name-display"></h2>
+              <p id="profile-email-display"></p>
+              <span class="role-badge" id="profile-role-display"></span>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="admin-card">
+              <h3>✏️ تعديل المعلومات</h3>
+              <div class="form-group">
+                <label>الاسم الكامل</label>
+                <input type="text" class="form-control" id="edit-name">
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="updateProfile()">حفظ التغييرات</button>
+            </div>
+            <div class="admin-card">
+              <h3>🔑 تغيير كلمة المرور</h3>
+              <div class="form-group">
+                <label>كلمة المرور الجديدة</label>
+                <input type="password" class="form-control" id="new-password" placeholder="••••••••" dir="ltr">
+              </div>
+              <div class="form-group">
+                <label>تأكيد كلمة المرور</label>
+                <input type="password" class="form-control" id="confirm-password" placeholder="••••••••" dir="ltr">
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="changePassword()">تحديث كلمة المرور</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- end page-content -->
+    </div><!-- end main-content -->
+  </div><!-- end app -->
+
+  <!-- ===== MODALS ===== -->
+
+  <!-- Add/Edit Customer Modal -->
+  <div class="modal-overlay" id="customer-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">إضافة زبون جديد</h3>
+        <button class="btn btn-icon btn-outline" onclick="closeModal('customer-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-error" id="customer-form-error"></div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label>اسم الزبون *</label>
+            <input type="text" class="form-control" id="c-name" placeholder="محمد أحمد">
+          </div>
+          <div class="form-group">
+            <label>رقم الهاتف *</label>
+            <input type="tel" class="form-control" id="c-phone" placeholder="05XXXXXXXX" dir="ltr">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>رابط Google Maps</label>
+          <input type="url" class="form-control" id="c-maps" placeholder="https://maps.google.com/..." dir="ltr">
+        </div>
+        <div class="form-group">
+          <label>كلمات مفتاحية (مفصولة بفواصل)</label>
+          <input type="text" class="form-control" id="c-keywords" placeholder="خشب، أرضيات، باب">
+        </div>
+        <div class="form-group">
+          <label>المنطقة</label>
+          <input type="text" class="form-control" id="c-region" placeholder="الرياض، جدة...">
+        </div>
+        <div class="form-group">
+          <label>ملاحظات</label>
+          <textarea class="form-control" id="c-notes" placeholder="أي ملاحظات إضافية..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('customer-modal')">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveCustomer()" id="save-customer-btn">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- View Customer Modal -->
+  <div class="modal-overlay" id="view-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>📋 تفاصيل الزبون</h3>
+        <button class="btn btn-icon btn-outline" onclick="closeModal('view-modal')">✕</button>
+      </div>
+      <div class="modal-body" id="view-modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('view-modal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal-overlay" id="confirm-modal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>⚠️ تأكيد الحذف</h3>
+        <button class="btn btn-icon btn-outline" onclick="closeModal('confirm-modal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="confirm-text">هل أنت متأكد من حذف هذا الزبون؟ لا يمكن التراجع عن هذا الإجراء.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" onclick="closeModal('confirm-modal')">إلغاء</button>
+        <button class="btn btn-danger" id="confirm-delete-btn">حذف نهائياً</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Toggle -->
+  <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script type="module" src="js/firebase-config.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+/* ============================================
+   auth.css — Login & Register Page Styles
+   Home Pillars | أعمدة البيت
+   ============================================ */
+
+/* ----- Auth Page Wrapper ----- */
+#auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background gradient glow */
+#auth-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(139,105,20,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(107,66,38,0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Wood grain texture */
+.auth-wood-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent, transparent 40px,
+      rgba(139,105,20,1) 40px, rgba(139,105,20,1) 41px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent, transparent 60px,
+      rgba(107,66,38,0.5) 60px, rgba(107,66,38,0.5) 61px
+    );
+  pointer-events: none;
+}
+
+/* ----- Auth Container ----- */
+.auth-container {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  padding: 20px;
+  animation: fadeInUp 0.6s ease;
+}
+
+/* ----- Logo Section ----- */
+.auth-logo {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.auth-logo .logo-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  box-shadow: 0 8px 32px rgba(139,105,20,0.3);
+  font-size: 36px;
+  font-weight: 900;
+  color: white;
+  font-family: 'Cairo', sans-serif;
+  border: 1px solid rgba(212,168,67,0.3);
+}
+
+.auth-logo h1 {
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent), var(--primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 4px;
+}
+
+.auth-logo p {
+  font-size: 13px;
+  color: var(--text3);
+  letter-spacing: 0.5px;
+}
+
+/* ----- Auth Card ----- */
+.auth-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  box-shadow: var(--shadow), var(--shadow-gold);
+}
+
+/* ----- Tab Switcher ----- */
+.auth-tabs {
+  display: flex;
+  background: var(--bg2);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 28px;
+  gap: 4px;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text2);
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'Tajawal', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+
+.auth-tab.active {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 2px 12px rgba(139,105,20,0.4);
+}
+
+/* ----- Alert ----- */
+.alert {
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-bottom: 18px;
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert.show { display: flex; }
+
+.alert-error {
+  background: rgba(224,85,85,0.12);
+  border: 1px solid rgba(224,85,85,0.3);
+  color: #E07070;
+}
+
+.alert-success {
+  background: rgba(76,175,114,0.12);
+  border: 1px solid rgba(76,175,114,0.3);
+  color: #6BCF8A;
+}
+
+/* ----- Register note ----- */
+.register-note {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 14px;
+  text-align: center;
+}
+
+/* ----- Checkbox Row ----- */
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.checkbox-row label {
+  font-size: 14px;
+  color: var(--text2);
+  cursor: pointer;
+  margin: 0;
+}

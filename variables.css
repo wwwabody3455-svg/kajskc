@@ -1,0 +1,58 @@
+/* ============================================
+   variables.css — CSS Custom Properties & Theme
+   Home Pillars | أعمدة البيت
+   ============================================ */
+
+:root {
+  /* Brand Colors */
+  --primary:       #8B6914;
+  --primary-light: #C49A2A;
+  --primary-dark:  #5C4409;
+  --accent:        #D4A843;
+  --wood:          #6B4226;
+  --wood-light:    #A0522D;
+
+  /* Dark Mode Backgrounds */
+  --bg:   #0D0D0D;
+  --bg2:  #161410;
+  --bg3:  #1E1A14;
+  --card: #1A1610;
+  --card2:#221E17;
+
+  /* Borders */
+  --border: rgba(139, 105, 20, 0.25);
+
+  /* Text */
+  --text:  #F0E8D5;
+  --text2: #B8A882;
+  --text3: #7A6A4A;
+
+  /* Status Colors */
+  --success: #4CAF72;
+  --danger:  #E05555;
+  --warning: #E09040;
+  --info:    #4A90D9;
+
+  /* Shape & Motion */
+  --radius:    12px;
+  --radius-lg: 20px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Shadows */
+  --shadow:      0 4px 24px rgba(0, 0, 0, 0.5);
+  --shadow-gold: 0 0 30px rgba(139, 105, 20, 0.15);
+}
+
+/* ===== LIGHT MODE OVERRIDES ===== */
+.light-mode {
+  --bg:   #F5F0E8;
+  --bg2:  #EDE5D5;
+  --bg3:  #E5DCC8;
+  --card: #FFFFFF;
+  --card2:#F8F4EC;
+  --border: rgba(139, 105, 20, 0.2);
+  --text:  #1A1208;
+  --text2: #5C4820;
+  --text3: #9A7A40;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
+}
